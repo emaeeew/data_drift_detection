@@ -1,8 +1,8 @@
-"feature","dominant_value","value_count","dominant_share_pct"
-age,"31",1947,4.73
-campaign,"1",17642,42.83
-cons_conf_idx,'-36.4,7763,18.85
-cons_price_idx,"93.994",7763,18.85
-emp_var_rate,"1.4",16234,39.41
-euribor3m,"4.857",2868,6.96
-nr_employed,"5228.1",16234,39.41
+"feature,""dominant_value"",""value_count"",""dominant_share_pct"""
+"age,""31"",1947,4.73"
+"campaign,""1"",17642,42.83"
+cons_conf_idx,-36.4,7763,18.85
+"cons_price_idx,""93.994"",7763,18.85"
+"emp_var_rate,""1.4"",16234,39.41"
+"euribor3m,""4.857"",2868,6.96"
+"nr_employed,""5228.1"",16234,39.41"
