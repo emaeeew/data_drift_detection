@@ -24,55 +24,6 @@ CREATE TABLE bank_clients (
     y TEXT
 );
 
-INSERT INTO bank_clients (
-    seq_no,
-    age,
-    job,
-    marital,
-    education,
-    client_default,
-    housing,
-    loan,
-    contact,
-    month,
-    day_of_week,
-    duration,
-    campaign,
-    pdays,
-    previous,
-    poutcome,
-    emp_var_rate,
-    cons_price_idx,
-    cons_conf_idx,
-    euribor3m,
-    nr_employed,
-    y
-)
-SELECT
-    ROW_NUMBER() OVER () AS seq_no,
-    age::SMALLINT,
-    job,
-    marital,
-    education,
-    "default",
-    housing,
-    loan,
-    contact,
-    month,
-    day_of_week,
-    duration::INTEGER,
-    campaign::SMALLINT,
-    pdays::SMALLINT,
-    previous::SMALLINT,
-    poutcome,
-    emp_var_rate::NUMERIC(4,1),
-    cons_price_idx::NUMERIC(6,3),
-    cons_conf_idx::NUMERIC(5,1),
-    euribor3m::NUMERIC(5,3),
-    nr_employed::NUMERIC(7,1),
-    y
-FROM raw_bank_marketing;
-
 CREATE TABLE batches (
     batch_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     role TEXT NOT NULL
@@ -105,13 +56,17 @@ CREATE INDEX idx_batch_rows_batch_id
     ON batch_rows(batch_id);
 
 CREATE TABLE reference_profile (
+    ref_batch BIGINT NOT NULL
+        REFERENCES batches(batch_id) ON DELETE CASCADE,
     feature TEXT NOT NULL,
     bin_no INTEGER NOT NULL,
     lower_edge NUMERIC NOT NULL,
     upper_edge NUMERIC NOT NULL,
     ref_share NUMERIC NOT NULL
         CHECK (ref_share >= 0 AND ref_share <= 1),
-    PRIMARY KEY (feature, bin_no)
+    bin_mode TEXT NOT NULL
+        CHECK (bin_mode IN ('quantile', 'discrete')),
+    PRIMARY KEY (ref_batch, feature, bin_no)
 );
 
 CREATE TABLE drift_reports (

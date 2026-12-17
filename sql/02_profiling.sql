@@ -25,9 +25,8 @@ SELECT
 FROM raw_bank_marketing;
 
 
-
 /*
- * Наиболее частое значение каждого признака и его долю в датасете
+ * Наиболее частое значение каждого признака и его доля в датасете
  */
 WITH feature_values AS (
     SELECT v.feature, v.value
@@ -52,18 +51,22 @@ counts AS (
     GROUP BY feature, value
 ),
 ranked AS (
-    SELECT *,
+    SELECT
+        *,
         ROW_NUMBER() OVER (
             PARTITION BY feature
             ORDER BY value_count DESC
-        ) AS rn
+        ) AS rn,
+        SUM(value_count) OVER (
+            PARTITION BY feature
+        ) AS total_count
     FROM counts
 )
 SELECT
     feature,
     value AS dominant_value,
     value_count,
-    ROUND(100.0 * value_count / 41188, 2) AS dominant_share_pct -- 41188 - общее количество строк
+    ROUND(100.0 * value_count / total_count, 2) AS dominant_share_pct
 FROM ranked
 WHERE rn = 1
 ORDER BY feature;
