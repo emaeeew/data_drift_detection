@@ -53,9 +53,6 @@ CREATE TABLE batch_rows (
     PRIMARY KEY (batch_id, row_id)
 );
 
-CREATE INDEX idx_batch_rows_batch_id
-    ON batch_rows(batch_id);
-
 CREATE TABLE reference_profile (
     ref_batch BIGINT NOT NULL
         REFERENCES batches(batch_id) ON DELETE CASCADE,
