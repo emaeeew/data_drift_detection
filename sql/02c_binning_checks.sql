@@ -70,3 +70,22 @@ s AS (
 )
 SELECT seg, month, MIN(seq_no) AS first_seq, MAX(seq_no) AS last_seq, COUNT(*) AS rows_cnt
 FROM s GROUP BY seg, month ORDER BY seg;
+
+-- C1. Порядок строк: сколько раз месяц меняется при просмотре по seq_no
+WITH t AS (
+    SELECT seq_no, month, LAG(month) OVER (ORDER BY seq_no) AS prev
+    FROM bank_clients
+)
+SELECT COUNT(*) FILTER (WHERE prev IS NOT NULL AND month <> prev) AS month_changes
+FROM t;
+
+-- C2. Число уникальных комбинаций пяти макропризнаков
+SELECT COUNT(*) AS macro_combinations
+FROM (
+    SELECT DISTINCT emp_var_rate, cons_price_idx, cons_conf_idx, euribor3m, nr_employed
+    FROM bank_clients
+) t;
+
+-- C3. Доля положительного класса
+SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE y = 'yes') / COUNT(*), 2) AS positive_share_pct
+FROM bank_clients;
