@@ -1,6 +1,7 @@
 CREATE TABLE bank_clients (
     row_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     seq_no INTEGER NOT NULL UNIQUE,
+    year_est SMALLINT,
     age SMALLINT,
     job TEXT,
     marital TEXT,
