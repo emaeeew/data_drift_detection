@@ -1,0 +1,8 @@
+"run_id","feature","psi","smd","std_ratio","status"
+6,age,0.000819,0.0034,0.9938,stable
+3,campaign,0.000702,0.0002,1.0270,stable
+1,cons_conf_idx,0.000810,0.0110,0.9995,stable
+7,cons_price_idx,0.000168,0.0069,0.9980,stable
+5,emp_var_rate,0.000391,0.0075,0.9949,stable
+4,euribor3m,0.001241,0.0098,0.9935,stable
+2,nr_employed,0.000513,0.0112,0.9872,stable

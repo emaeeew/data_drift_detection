@@ -1,0 +1,8 @@
+feature;psi_sql;psi_numpy;abs_diff_psi;abs_diff_smd;abs_diff_std_ratio;shares_ok;edges_ok;result
+age;0.000819092268;0.000819092268;1.193e-18;4.740e-16;1.110e-16;True;True;OK
+campaign;0.000701902083;0.000701902083;2.060e-18;1.255e-17;0.000e+00;True;True;OK
+cons_conf_idx;0.000809618623;0.000809618623;6.505e-19;3.123e-16;1.110e-16;True;True;OK
+cons_price_idx;0.000168121600;0.000168121600;5.150e-19;8.660e-15;1.110e-16;True;True;OK
+emp_var_rate;0.000391488238;0.000391488238;1.247e-18;4.337e-18;1.110e-16;True;True;OK
+euribor3m;0.001241148444;0.001241148444;1.084e-18;1.214e-17;1.110e-16;True;True;OK
+nr_employed;0.000512783556;0.000512783556;7.589e-19;5.456e-15;2.220e-16;True;True;OK
