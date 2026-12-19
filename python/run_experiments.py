@@ -2,7 +2,7 @@ import argparse
 import logging
 import time
 
-from make_scenarios import (ROOT, TARGETS, LEVELS, connect, get_bounds,
+from make_scenarios import (ROOT, TARGETS, levels_for, connect, get_bounds,
                             load_batch, make_current)
 
 N_WINDOW = 5148
@@ -69,8 +69,8 @@ def run_main(conn, cur, a):
         if a.a_from <= seed <= a.a_to:
             ref_df, base_df = load_batch(cur, r), load_batch(cur, c)
             for f in TARGETS:
-                for kind, levels in LEVELS.items():
-                    for p in levels:
+                for kind in ("shift", "scale"):
+                    for p in levels_for(f, kind):
                         bid = make_current(cur, ref_df, base_df, f, kind, p, seed, bounds)
                         compute(cur, r, bid)
                         if not a.keep:

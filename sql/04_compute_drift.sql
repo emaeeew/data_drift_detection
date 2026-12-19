@@ -56,9 +56,15 @@ cur_stats AS (
 )
 SELECT p_ref, p_cur, psi.feature,
        psi.psi,
-       ABS(cs.mu - rs.mu) / rs.sd,
-       cs.sd / rs.sd,
-       CASE WHEN psi.psi >= 0.25 THEN 'high'
+		CASE WHEN rs.sd > 0
+		     THEN ABS(cs.mu - rs.mu) / rs.sd
+		     ELSE NULL
+		END,
+		CASE WHEN rs.sd > 0
+		     THEN cs.sd / rs.sd
+		     ELSE NULL
+		END,
+        CASE WHEN psi.psi >= 0.25 THEN 'high'
             WHEN psi.psi >= 0.10 THEN 'moderate'
             ELSE 'stable' END,
        b.scenario,

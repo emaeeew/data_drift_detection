@@ -16,7 +16,17 @@ INTEGER = {"age": True, "campaign": True, "euribor3m": False}
 DECIMALS = {"euribor3m": 3}
 FEATURE_ID = {"age": 1, "campaign": 2, "euribor3m": 3}
 KIND_ID = {"shift": 1, "scale": 2}
-LEVELS = {"shift": [0.1, 0.25, 0.5, 1.0], "scale": [0.7, 1.5, 2.0]}
+SHIFT_LEVELS = [0.02, 0.05, 0.1, 0.25, 0.5, 1.0]
+SCALE_LEVELS = [0.7, 1.5, 2.0]
+SHIFT_EXTRA = {"euribor3m": [0.005, 0.01]}
+
+
+def levels_for(feature, kind):
+    if kind == "shift":
+        return sorted(SHIFT_LEVELS + SHIFT_EXTRA.get(feature, []))
+    if kind == "scale":
+        return SCALE_LEVELS
+    raise ValueError(f"unknown kind: {kind}")
 
 
 def connect():
@@ -82,7 +92,7 @@ def make_current(cur, ref_df, base_df, feature, kind, p, seed, bounds):
     mu = ref_df[feature].mean()
     sigma = ref_df[feature].std(ddof=1)
     lo, hi = bounds[feature]
-    rng = np.random.default_rng([seed, FEATURE_ID[feature], KIND_ID[kind], int(round(p * 100))])
+    rng = np.random.default_rng([seed, FEATURE_ID[feature], KIND_ID[kind], int(round(p * 1000))])    
     df = base_df.copy()
     df[feature] = distort(df[feature].to_numpy(), kind, p, mu, sigma, lo, hi, rng,
                           INTEGER[feature], DECIMALS.get(feature))
