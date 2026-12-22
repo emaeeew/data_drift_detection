@@ -1,0 +1,43 @@
+GroupAggregate  (cost=1659376.79..1729379.29 rows=200 width=64) (actual time=22063.757..29341.931 rows=7.00 loops=1)
+  Output: long_values.feature, percentile_cont('{0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1}'::double precision[]) WITHIN GROUP (ORDER BY ((long_values.value)::double precision))
+  Group Key: long_values.feature
+  Buffers: shared hit=1691, temp read=57041 written=98816
+  CTE expanded
+    ->  Limit  (cost=0.00..19642.47 rows=1000000 width=107) (actual time=0.061..858.839 rows=1000000.00 loops=1)
+          Output: b.row_id, g.rep, ((b.age)::numeric), ((b.campaign)::numeric), b.euribor3m, b.emp_var_rate, b.cons_price_idx, b.cons_conf_idx, b.nr_employed
+          Buffers: shared hit=1691
+          ->  Nested Loop  (cost=0.00..20225.85 rows=1029700 width=107) (actual time=0.061..719.119 rows=1000000.00 loops=1)
+                Output: b.row_id, g.rep, (b.age)::numeric, (b.campaign)::numeric, b.euribor3m, b.emp_var_rate, b.cons_price_idx, b.cons_conf_idx, b.nr_employed
+                Buffers: shared hit=1691
+                ->  Function Scan on pg_catalog.generate_series g  (cost=0.00..0.25 rows=25 width=4) (actual time=0.006..0.044 rows=25.00 loops=1)
+                      Output: g.rep
+                      Function Call: generate_series(1, 25)
+                ->  Materialize  (cost=0.00..2308.82 rows=41188 width=43) (actual time=0.003..6.496 rows=40000.00 loops=25)
+                      Output: b.row_id, b.age, b.campaign, b.euribor3m, b.emp_var_rate, b.cons_price_idx, b.cons_conf_idx, b.nr_employed
+                      Storage: Memory  Maximum Storage: 3306kB
+                      Buffers: shared hit=1691
+                      ->  Seq Scan on public.bank_clients b  (cost=0.00..2102.88 rows=41188 width=43) (actual time=0.048..24.214 rows=41188.00 loops=1)
+                            Output: b.row_id, b.age, b.campaign, b.euribor3m, b.emp_var_rate, b.cons_price_idx, b.cons_conf_idx, b.nr_employed
+                            Buffers: shared hit=1691
+  CTE long_values
+    ->  Nested Loop  (cost=0.00..177500.00 rows=7000000 width=76) (actual time=0.064..6879.304 rows=7000000.00 loops=1)
+          Output: x.row_id, x.rep, "*VALUES*".column1, "*VALUES*".column2
+          Buffers: shared hit=1691, temp written=8060
+          ->  CTE Scan on expanded x  (cost=0.00..20000.00 rows=1000000 width=140) (actual time=0.062..1977.810 rows=1000000.00 loops=1)
+                Output: x.row_id, x.rep, x.age, x.campaign, x.euribor3m, x.emp_var_rate, x.cons_price_idx, x.cons_conf_idx, x.nr_employed
+                Storage: Disk  Maximum Storage: 64480kB
+                Buffers: shared hit=1691, temp written=8060
+          ->  Values Scan on "*VALUES*"  (cost=0.00..0.09 rows=7 width=64) (actual time=0.000..0.003 rows=7.00 loops=1000000)
+                Output: "*VALUES*".column1, "*VALUES*".column2
+                Filter: ("*VALUES*".column2 IS NOT NULL)
+  ->  Sort  (cost=1462234.32..1479734.32 rows=7000000 width=64) (actual time=20920.380..22832.282 rows=7000000.00 loops=1)
+        Output: long_values.feature, long_values.value
+        Sort Key: long_values.feature
+        Sort Method: external merge  Disk: 186992kB
+        Buffers: shared hit=1691, temp read=46744 written=88484
+        ->  CTE Scan on long_values  (cost=0.00..140000.00 rows=7000000 width=64) (actual time=0.066..12388.639 rows=7000000.00 loops=1)
+              Output: long_values.feature, long_values.value
+              Storage: Disk  Maximum Storage: 268584kB
+              Buffers: shared hit=1691, temp written=41633
+Planning Time: 0.255 ms
+Execution Time: 29541.807 ms
