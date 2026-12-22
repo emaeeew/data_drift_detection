@@ -1,13 +1,15 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
+
 python python\run_all.py
+
 if errorlevel 1 (
-  echo.
-  echo Ошибка выполнения. Проверьте сообщение выше.
-  pause
-  exit /b 1
+    echo.
+    echo Execution error. Check the message above.
+    pause
+    exit /b 1
 )
+
 echo.
-echo Готово.
+echo Done.
 pause
